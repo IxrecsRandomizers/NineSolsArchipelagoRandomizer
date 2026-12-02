@@ -171,6 +171,8 @@ internal class EntranceMapping {
         // hardcode test mappings here before using the debug tools to apply them
         { Portal.FGH_BOTTOM_LEFT_ELEVATOR, Portal.FPA_BOTTOM_RIGHT_ELEVATOR },
         { Portal.FPA_BOTTOM_RIGHT_ELEVATOR, Portal.FGH_RIGHT_PORTAL },
+        { Portal.OW_MIDDLE_RIGHT_PORTAL, Portal.GOSW_BOSS_PORTAL },
+        { Portal.GOSW_BOSS_PORTAL, Portal.AFM_RIGHT_PORTAL },
     };
 
     public static Dictionary<Portal, Portal> EntranceMap = new Dictionary<Portal, Portal> {};

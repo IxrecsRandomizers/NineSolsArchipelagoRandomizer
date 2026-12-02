@@ -17,6 +17,8 @@ internal class AFMUnlock {
     static void GameCore_ChangeScene(GameCore __instance, SceneConnectionPoint.ChangeSceneData changeSceneData) {
         if (changeSceneData.sceneName != "A1_S1_HumanDisposal_Final") // the AFM scene
             return;
+        if (changeSceneData.connectionID != "A1_S1_To_A1_S2") // AFM<->AFE connection
+            return;
 
         string logicLevel = "vanilla";
         if (ConnectionAndPopups.SlotData != null && ConnectionAndPopups.SlotData.ContainsKey("logic_level")) {
@@ -27,17 +29,13 @@ internal class AFMUnlock {
             return; // upper AFM is reachable on this logic, so no need for us to unlock the node
         }
 
-        if (changeSceneData.changeSceneMode == SceneConnectionPoint.ChangeSceneMode.Walk &&
-            changeSceneData.connectionID == "A1_S1_To_A1_S2") { // AFM<->AFE connection
-
-            var path = TeleportPoints.teleportPointToGameFlagPath[TeleportPoints.TeleportPoint.ApemanFacilityMonitoring];
-            var afmUnlocked = SingletonBehaviour<GameFlagManager>.Instance.GetTeleportPointWithPath(path).unlocked;
-            if (afmUnlocked.CurrentValue == false) {
-                InGameConsole.Add($"Now that you've found AF (Monitoring), <color=orange>the AFM teleport point has been unlocked</color> so you can reach the upper half.");
-                afmUnlocked.SetCurrentValue(true);
-            } else {
-                InGameConsole.Add($"Since you've found AF (Monitoring) before, <color=orange>the AFM teleport point was already unlocked</color> so you can reach the upper half.");
-            }
+        var path = TeleportPoints.teleportPointToGameFlagPath[TeleportPoints.TeleportPoint.ApemanFacilityMonitoring];
+        var afmUnlocked = SingletonBehaviour<GameFlagManager>.Instance.GetTeleportPointWithPath(path).unlocked;
+        if (afmUnlocked.CurrentValue == false) {
+            InGameConsole.Add($"Now that you've found AF (Monitoring), <color=orange>the AFM teleport point has been unlocked</color> so you can reach the upper half.");
+            afmUnlocked.SetCurrentValue(true);
+        } else {
+            InGameConsole.Add($"Since you've found AF (Monitoring) before, <color=orange>the AFM teleport point was already unlocked</color> so you can reach the upper half.");
         }
     }
 }
