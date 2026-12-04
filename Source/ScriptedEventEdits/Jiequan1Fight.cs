@@ -102,18 +102,27 @@ internal class Jiequan1Fight {
 
         var flagDict = SingletonBehaviour<SaveManager>.Instance.allFlags.FlagDict;
 
+        var jiequanWaiting = (flagDict[Jiequan1WaitingFlag] as ScriptableDataBool)!;
+        if (jiequanWaiting.CurrentValue) {
+            Log.Info("Skipping the Jiequan 1 fight trigger because it's already enabled");
+        } else {
+            Log.Info("Triggering the Jiequan 1 fight");
+            (flagDict[Jiequan1WaitingFlag] as ScriptableDataBool)!.CurrentValue = true;
+            if (GameCore.Instance.CurrentSceneName == "A5_S1_CastleHub_remake") {
+                InGameConsole.Add("The Jiequan 1 fight has been unlocked, but you may need to reload the area\n(via Resting or Teleporting) before triggering the fight will work.");
+            }
+        }
+
         var jiequanMapMarker = (flagDict[Jiequan1MapMarkerFlag] as InterestPointData)!;
         if (jiequanMapMarker.IsSolved) {
-            Log.Info("Skipping Jiequan 1 trigger because that event is already 'solved' according to the base game flags");
+            Log.Info("Skipping Jiequan 1 map marker & notification because that event is already 'solved' according to the base game flags");
             return;
         } else if (jiequanMapMarker.NPCPinned.CurrentValue) {
-            Log.Info("Skipping Jiequan 1 trigger because that event is already 'pinned' on the map according to the base game flags");
+            Log.Info("Skipping Jiequan 1 map marker & notification because that event is already 'pinned' on the map according to the base game flags");
             return;
         }
 
-        Log.Info("Triggering the Jiequan 1 fight map marker and notification");
-
-        (flagDict[Jiequan1WaitingFlag] as ScriptableDataBool)!.CurrentValue = true;
+        Log.Info("Pinning the Jiequan 1 fight on the map");
 
         jiequanMapMarker.NPCPinned.CurrentValue = true;
 
