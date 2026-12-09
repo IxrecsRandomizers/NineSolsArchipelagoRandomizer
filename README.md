@@ -135,6 +135,10 @@ Players have also reported the following mods work perfectly fine with the rando
 
 CustomSols mostly works, but is known to cause performance issues unrelated to the randomizer.
 
+## Contributing Features, Bugfixes, etc
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
 - a1s4aaron, Alicia, empathy.mp3, Flanni, GameWyrm, Gregório, Hopop, Juanba, LuigiXRules, memorial36b, mynameis, OmegaZeron, SeesawEffect, XDrotkon and others in various Nine Sols and Archipelago-related Discord servers for feedback, discussion and encouragement
