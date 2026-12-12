@@ -130,6 +130,10 @@ class DebugTools {
                     weakenedPrisonStateFlag.RevertApply(applyWeaknessAction);
                 }
             }
+            if (GUILayout.Button("Perfect Parry Trap Test", buttonStyle)) {
+                ToastManager.Toast("toggling perfect parry trap effect");
+                Items.ItemImpls.Traps.Parries.preventRecoverableDamageOnImperfectParries = !Items.ItemImpls.Traps.Parries.preventRecoverableDamageOnImperfectParries;
+            }
             GUILayout.EndHorizontal();
 
             GUILayout.Label("Entrance Mapping", centeredLabelStyle);
