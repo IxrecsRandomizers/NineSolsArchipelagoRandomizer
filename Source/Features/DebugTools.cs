@@ -93,40 +93,12 @@ class DebugTools {
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Enable Prison State", buttonStyle)) {
-                ToastManager.Toast("enabling weakened prison state");
-                var weakenedPrisonStateFlag = (PlayerAbilityScenarioModifyPack)SaveManager.Instance.allFlags.FlagDict["df6a9a9f7748f4baba6207afdf10ea31PlayerAbilityScenarioModifyPack"];
-                weakenedPrisonStateFlag.ApplyOverriding(weakenedPrisonStateFlag);
-            }
-            if (GUILayout.Button("Disable Prison State", buttonStyle)) {
-                ToastManager.Toast("disabling weakened prison state");
-                var weakenedPrisonStateFlag = (PlayerAbilityScenarioModifyPack)SaveManager.Instance.allFlags.FlagDict["df6a9a9f7748f4baba6207afdf10ea31PlayerAbilityScenarioModifyPack"];
-                weakenedPrisonStateFlag.RevertApply(weakenedPrisonStateFlag);
-
-                // if we're in Prison, then the current application will be "owned" by a special Action component, so this second step is also necessary to truly disable the state
-                var applyWeaknessAction = GameObject.Find("A5_S2/[能力包] Player Ability Buff Debuff Override Pack FSM Variant/General FSM Object/--[States]/FSM/[State] Apply/[Action] PlayerAbilityModifyPackApplyAction")
-                    ?.GetComponent<RCGFSM.PlayerAbility.PlayerAbilityModifyPackApplyAction>();
-                if (applyWeaknessAction != null) {
-                    weakenedPrisonStateFlag.RevertApply(applyWeaknessAction);
-                }
-            }
-            if (GUILayout.Button("Toggle Hat", buttonStyle)) {
-                ToastManager.Toast("toggling hat");
-                var p = Player.i;
-                if (p) {
-                    var hasHat = AccessTools.FieldRefAccess<Player, bool>("_hasHat").Invoke(p);
-                    p.SetHasHat(!hasHat); // this method does more than just set the value of _hasHat
-                }
-            }
             if (GUILayout.Button("Toggle Story Walk", buttonStyle)) {
                 ToastManager.Toast("toggling story walk");
                 var p = Player.i;
                 p?.SetStoryWalk(!p.IsStoryWalk, 1f);
             }
-            GUILayout.EndHorizontal();
-
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Check 1 Unchecked Location", buttonStyle)) {
+            if (GUILayout.Button("Check 1 Location", buttonStyle)) {
                 ToastManager.Toast("triggering random unchecked location check");
                 var locId = ConnectionAndPopups.APSession!.Locations.AllMissingLocations[0];
                 LocationTriggers.CheckLocation(LocationNames.archipelagoIdToLocation[locId]);
@@ -137,6 +109,26 @@ class DebugTools {
             if (GUILayout.Button("Refill Arrows", buttonStyle)) {
                 var ammo = ScriptableObjectSingleton<GameConfig>.Instance.CurrentAmmo;
                 ammo.CurrentValue = ammo.MaxValue;
+            }
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Prison State On", buttonStyle)) {
+                ToastManager.Toast("enabling weakened prison state");
+                var weakenedPrisonStateFlag = (PlayerAbilityScenarioModifyPack)SaveManager.Instance.allFlags.FlagDict["df6a9a9f7748f4baba6207afdf10ea31PlayerAbilityScenarioModifyPack"];
+                weakenedPrisonStateFlag.ApplyOverriding(weakenedPrisonStateFlag);
+            }
+            if (GUILayout.Button("Off", buttonStyle)) {
+                ToastManager.Toast("disabling weakened prison state");
+                var weakenedPrisonStateFlag = (PlayerAbilityScenarioModifyPack)SaveManager.Instance.allFlags.FlagDict["df6a9a9f7748f4baba6207afdf10ea31PlayerAbilityScenarioModifyPack"];
+                weakenedPrisonStateFlag.RevertApply(weakenedPrisonStateFlag);
+
+                // if we're in Prison, then the current application will be "owned" by a special Action component, so this second step is also necessary to truly disable the state
+                var applyWeaknessAction = GameObject.Find("A5_S2/[能力包] Player Ability Buff Debuff Override Pack FSM Variant/General FSM Object/--[States]/FSM/[State] Apply/[Action] PlayerAbilityModifyPackApplyAction")
+                    ?.GetComponent<RCGFSM.PlayerAbility.PlayerAbilityModifyPackApplyAction>();
+                if (applyWeaknessAction != null) {
+                    weakenedPrisonStateFlag.RevertApply(applyWeaknessAction);
+                }
             }
             GUILayout.EndHorizontal();
 
