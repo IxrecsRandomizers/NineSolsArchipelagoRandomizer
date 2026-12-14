@@ -130,6 +130,14 @@ class DebugTools {
                     weakenedPrisonStateFlag.RevertApply(applyWeaknessAction);
                 }
             }
+            if (GUILayout.Button("Sniper Trap Test", buttonStyle)) {
+                ToastManager.Toast($"activating sniper trap effect");
+                YanlaoSniper.SetYanlaoSniperActive(true);
+            }
+            if (GUILayout.Button("Off", buttonStyle)) {
+                ToastManager.Toast($"disabling sniper trap effect");
+                YanlaoSniper.SetYanlaoSniperActive(false);
+            }
             if (GUILayout.Button("Perfect Parry Trap Test", buttonStyle)) {
                 ToastManager.Toast("toggling perfect parry trap effect");
                 Items.ItemImpls.Traps.Parries.preventRecoverableDamageOnImperfectParries = !Items.ItemImpls.Traps.Parries.preventRecoverableDamageOnImperfectParries;

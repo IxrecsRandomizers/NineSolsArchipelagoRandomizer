@@ -1,4 +1,5 @@
-﻿using ArchipelagoRandomizer.Features.SharedUtils;
+﻿using ArchipelagoRandomizer.Features;
+using ArchipelagoRandomizer.Features.SharedUtils;
 using ArchipelagoRandomizer.Items;
 using ArchipelagoRandomizer.Locations;
 using BepInEx;
@@ -7,7 +8,6 @@ using HarmonyLib;
 using NineSolsAPI;
 using System;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
@@ -151,6 +151,10 @@ public class APRandomizer : BaseUnityPlugin {
         }, new KeyboardShortcut(KeyCode.X, KeyCode.LeftShift, KeyCode.LeftControl, KeyCode.LeftAlt));
 
         Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
+    }
+
+    private void Start() {
+        YanlaoSniper.BaseUnityPluginStart();
     }
 
     private void OnDestroy() {
