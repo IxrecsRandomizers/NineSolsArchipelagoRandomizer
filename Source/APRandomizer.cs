@@ -175,6 +175,8 @@ public class APRandomizer : BaseUnityPlugin {
     }
     private void FixedUpdate() {
         PerfectParryTrap.FixedUpdate(Time.fixedDeltaTime);
+        PrisonStateTrap.FixedUpdate(Time.fixedDeltaTime);
+        YanlaoSniperTrap.FixedUpdate(Time.fixedDeltaTime);
     }
     private void OnGUI() {
         ConnectionAndPopups.OnGUI();
