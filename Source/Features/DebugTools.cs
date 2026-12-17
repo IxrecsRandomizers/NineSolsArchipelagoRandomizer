@@ -143,7 +143,7 @@ class DebugTools {
             }
             if (GUILayout.Button("Perfect Parry Trap Test", buttonStyle)) {
                 ToastManager.Toast("toggling perfect parry trap effect");
-                Parries.preventRecoverableDamageOnImperfectParries = !Parries.preventRecoverableDamageOnImperfectParries;
+                PerfectParryTrap.trapEffectActive = !PerfectParryTrap.trapEffectActive;
             }
             GUILayout.EndHorizontal();
 

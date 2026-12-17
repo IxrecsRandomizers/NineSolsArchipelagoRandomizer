@@ -173,6 +173,9 @@ public class APRandomizer : BaseUnityPlugin {
         DeathLinkManager.Update();
         AutoHinting.Update();
     }
+    private void FixedUpdate() {
+        PerfectParryTrap.FixedUpdate(Time.fixedDeltaTime);
+    }
     private void OnGUI() {
         ConnectionAndPopups.OnGUI();
         DebugTools.OnGUI();
