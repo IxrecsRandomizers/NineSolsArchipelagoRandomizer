@@ -1,5 +1,5 @@
 ﻿using ArchipelagoRandomizer.Items;
-using ArchipelagoRandomizer.ScriptedEventEdits;
+using ArchipelagoRandomizer.RandomizerProgression;
 using HarmonyLib;
 using NineSolsAPI;
 using System;

@@ -4,6 +4,8 @@ using Archipelago.MultiClient.Net.MessageLog.Messages;
 using ArchipelagoRandomizer.Features;
 using ArchipelagoRandomizer.Items;
 using ArchipelagoRandomizer.Locations;
+using ArchipelagoRandomizer.Shops;
+using ArchipelagoRandomizer.SkillTreeRando;
 using Newtonsoft.Json;
 using NineSolsAPI;
 using System;

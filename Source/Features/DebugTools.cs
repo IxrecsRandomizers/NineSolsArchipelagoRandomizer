@@ -1,7 +1,10 @@
 ﻿using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using ArchipelagoRandomizer.Features;
+using ArchipelagoRandomizer.ItemImpls.Traps;
 using ArchipelagoRandomizer.Items;
 using ArchipelagoRandomizer.Locations;
+using ArchipelagoRandomizer.RandomizerProgression;
+using ArchipelagoRandomizer.Shops;
 using HarmonyLib;
 using NineSolsAPI;
 using System;
@@ -140,7 +143,7 @@ class DebugTools {
             }
             if (GUILayout.Button("Perfect Parry Trap Test", buttonStyle)) {
                 ToastManager.Toast("toggling perfect parry trap effect");
-                Items.ItemImpls.Traps.Parries.preventRecoverableDamageOnImperfectParries = !Items.ItemImpls.Traps.Parries.preventRecoverableDamageOnImperfectParries;
+                Parries.preventRecoverableDamageOnImperfectParries = !Parries.preventRecoverableDamageOnImperfectParries;
             }
             GUILayout.EndHorizontal();
 

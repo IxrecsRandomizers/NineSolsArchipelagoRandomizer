@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using ArchipelagoRandomizer.Shops;
+using HarmonyLib;
 using NineSolsAPI;
 using RCGFSM.Items;
 using RCGFSM.PlayerAction;

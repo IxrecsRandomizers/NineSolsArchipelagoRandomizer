@@ -1,4 +1,5 @@
 ﻿using ArchipelagoRandomizer.Locations;
+using ArchipelagoRandomizer.RandomizerProgression;
 using Cysharp.Threading.Tasks;
 using HarmonyLib;
 using System.Reflection;

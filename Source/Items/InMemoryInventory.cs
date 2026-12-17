@@ -1,4 +1,9 @@
-﻿using ArchipelagoRandomizer.Items.ItemImpls;
+﻿using ArchipelagoRandomizer.ItemImpls;
+using ArchipelagoRandomizer.ItemImpls.Filler;
+using ArchipelagoRandomizer.ItemImpls.Progression;
+using ArchipelagoRandomizer.ItemImpls.Useful;
+using ArchipelagoRandomizer.RandomizerProgression;
+using ArchipelagoRandomizer.Shops;
 using Cysharp.Threading.Tasks;
 using HarmonyLib;
 using System.Collections.Generic;

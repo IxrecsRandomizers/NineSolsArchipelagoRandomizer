@@ -1,5 +1,5 @@
 ﻿using Archipelago.MultiClient.Net.Helpers;
-using ArchipelagoRandomizer.Items.ItemImpls;
+using ArchipelagoRandomizer.ItemImpls.Progression;
 using System;
 using System.Collections.Concurrent;
 using System.Linq;

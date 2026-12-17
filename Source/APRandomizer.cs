@@ -1,5 +1,5 @@
-﻿using ArchipelagoRandomizer.Features;
-using ArchipelagoRandomizer.Features.SharedUtils;
+﻿using ArchipelagoRandomizer.Features.SharedUtils;
+using ArchipelagoRandomizer.ItemImpls.Traps;
 using ArchipelagoRandomizer.Items;
 using ArchipelagoRandomizer.Locations;
 using BepInEx;
