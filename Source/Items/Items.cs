@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using ArchipelagoRandomizer.ItemImpls.Traps;
+using Newtonsoft.Json.Linq;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -249,6 +250,11 @@ public enum Item {
     QiBoost,
     EnhancedTalisman,
     EnhancedBlade,
+
+    // trap items
+    YanlaoSniperTrap,
+    PrisonStateTrap,
+    PerfectParriesTrap,
 }
 
 internal class ItemNames {
@@ -480,6 +486,10 @@ internal class ItemNames {
         { Item.QiBoost, "Qi Boost" },
         { Item.EnhancedTalisman, "Enhanced Talisman" },
         { Item.EnhancedBlade, "Enhanced Blade" },
+
+        { Item.YanlaoSniperTrap, "Yanlao Sniper Trap" },
+        { Item.PrisonStateTrap, "Prison State Trap" },
+        { Item.PerfectParriesTrap, "Perfect Parries Trap" },
     };
 
     public static Dictionary<string, Item> itemNamesReversed = itemNames.ToDictionary(itemName => itemName.Value, itemName => itemName.Key);

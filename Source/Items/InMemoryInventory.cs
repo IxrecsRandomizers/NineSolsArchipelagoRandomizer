@@ -1,6 +1,7 @@
 ﻿using ArchipelagoRandomizer.ItemImpls;
 using ArchipelagoRandomizer.ItemImpls.Filler;
 using ArchipelagoRandomizer.ItemImpls.Progression;
+using ArchipelagoRandomizer.ItemImpls.Traps;
 using ArchipelagoRandomizer.ItemImpls.Useful;
 using ArchipelagoRandomizer.RandomizerProgression;
 using ArchipelagoRandomizer.Shops;
@@ -90,6 +91,7 @@ internal class InMemoryInventory {
             PipeUpgrades.GetDisplayGFDFor(item) ??
             RootNodeItems.GetDisplayGFDFor(item) ??
             Skills.GetDisplayGFDFor(item) ??
+            TrapItems.GetDisplayGFDFor(item) ??
             (item == Item.ProgressiveShopUnlock ? Jin.GetJinGFD() : null);
     }
 
@@ -109,6 +111,7 @@ internal class InMemoryInventory {
         if (PipeUpgrades.ApplyPipeUpgradeToPlayer(item, count, oldCount)) return;
         if (RootNodeItems.ApplyNodeToPlayer(item, count, oldCount)) return;
         if (Skills.ApplySkillToPlayer(item, count, oldCount)) return;
+        if (TrapItems.ApplyTrapToPlayer(item, count, oldCount)) return;
 
         if (item == Item.ProgressiveShopUnlock) { // the "real implementation" is in ShopUnlocks.OnItemUpdate()
             NotifyAndSave.WithCustomText(Jin.GetJinGFD(), "Collected Progressive Shop Unlock.", count, oldCount);

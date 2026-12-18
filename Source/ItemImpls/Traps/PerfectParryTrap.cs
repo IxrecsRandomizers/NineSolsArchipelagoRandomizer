@@ -6,6 +6,26 @@ namespace ArchipelagoRandomizer.ItemImpls.Traps;
 internal class PerfectParryTrap {
     public static bool trapEffectActive = false;
     public static int millisecondsRemaining = 0;
+    private static readonly int SECONDS_PER_TRAP_ITEM = 60;
+
+    public static void ApplyTrapItem(int count, int oldCount) {
+        var newTrapItems = count - oldCount;
+        if (newTrapItems > 0) {
+            var newSeconds = newTrapItems * SECONDS_PER_TRAP_ITEM;
+            var newMilliseconds = newSeconds * 1000;
+            if (trapEffectActive) {
+                var oldRemaining = millisecondsRemaining;
+                millisecondsRemaining += newMilliseconds;
+                Log.Info($"perfect parry trap effect already active; extending effect time from {oldRemaining}ms to {millisecondsRemaining}ms");
+            } else {
+                // no special Enable() method; the entire impl is a patch that checks the trapEffectActive flag
+                trapEffectActive = true;
+                millisecondsRemaining = newMilliseconds;
+                Log.Info($"perfect parry trap effect activated for {millisecondsRemaining}ms");
+            }
+        }
+    }
+
 
     public static void FixedUpdate(float fixedDeltaTime) {
         if (!trapEffectActive)
@@ -13,6 +33,7 @@ internal class PerfectParryTrap {
 
         int millisecondsPassed = (int)(fixedDeltaTime * 1000);
         if (millisecondsPassed >= millisecondsRemaining) {
+            // no special Disable() method; the entire impl is a patch that checks the trapEffectActive flag
             trapEffectActive = false;
             millisecondsRemaining = 0;
             Log.Info($"perfect parry trap effect expired");
