@@ -271,6 +271,10 @@ internal class EntranceMapping {
             var prisonLiftUnlocked = (ScriptableDataBool)SingletonBehaviour<SaveManager>.Instance.allFlags.FlagDict["97c8e7012e6c3e3409ef888814344827ScriptableDataBool"];
             prisonLiftUnlocked.CurrentValue = true;
             ToastManager.Toast("unlocking the Prison elevator");
+        } else if (arrivalPortal == Portal.FU_TOP_LEFT_ELEVATOR || arrivalPortal == Portal.FGH_BOTTOM_LEFT_ELEVATOR) {
+            var FGHToFULiftUnlocked = (ScriptableDataBool)SingletonBehaviour<SaveManager>.Instance.allFlags.FlagDict["ca13754f240b57845963e6bbfa586adcScriptableDataBool"];
+            FGHToFULiftUnlocked.CurrentValue = true;
+            ToastManager.Toast("unlocking the FGH<->FU elevator");
         }
     }
 
