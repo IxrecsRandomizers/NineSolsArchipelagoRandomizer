@@ -16,11 +16,14 @@ internal class PrisonStateTrap {
                 var oldRemaining = millisecondsRemaining;
                 millisecondsRemaining += newMilliseconds;
                 Log.Info($"prison state trap effect already active; extending effect time from {oldRemaining}ms to {millisecondsRemaining}ms");
+                InGameConsole.Add($"Received {newTrapItems} more Prison State Trap(s). Extending duration of the effect.");
             } else {
                 EnablePrisonState();
                 trapEffectActive = true;
                 millisecondsRemaining = newMilliseconds;
                 Log.Info($"prison state trap effect activated for {millisecondsRemaining}ms");
+                InGameConsole.Add($"Received {newTrapItems} Prison State Trap(s). Yi will be in his weakened dash-less state " +
+                    $"from the Prison sequence for the next {millisecondsRemaining / 1000} seconds.");
             }
         }
     }
@@ -35,6 +38,7 @@ internal class PrisonStateTrap {
             trapEffectActive = false;
             millisecondsRemaining = 0;
             Log.Info($"prison state trap effect expired");
+            InGameConsole.Add($"Prison State Trap(s) expired.");
         } else {
             millisecondsRemaining -= millisecondsPassed;
         }

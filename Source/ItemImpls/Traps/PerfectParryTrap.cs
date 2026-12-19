@@ -17,11 +17,14 @@ internal class PerfectParryTrap {
                 var oldRemaining = millisecondsRemaining;
                 millisecondsRemaining += newMilliseconds;
                 Log.Info($"perfect parry trap effect already active; extending effect time from {oldRemaining}ms to {millisecondsRemaining}ms");
+                InGameConsole.Add($"Received {newTrapItems} more Perfect Parry Trap(s). Extending duration of the effect.");
             } else {
                 // no special Enable() method; the entire impl is a patch that checks the trapEffectActive flag
                 trapEffectActive = true;
                 millisecondsRemaining = newMilliseconds;
                 Log.Info($"perfect parry trap effect activated for {millisecondsRemaining}ms");
+                InGameConsole.Add($"Received {newTrapItems} Perfect Parry Trap(s). All parries must be perfect " +
+                    $"for the next {millisecondsRemaining/1000} seconds; imperfect parries will no longer protect you from direct damage.");
             }
         }
     }
@@ -37,6 +40,7 @@ internal class PerfectParryTrap {
             trapEffectActive = false;
             millisecondsRemaining = 0;
             Log.Info($"perfect parry trap effect expired");
+            InGameConsole.Add($"Perfect Parry Trap(s) expired. Imperfect parries will now work normally again.");
         } else {
             millisecondsRemaining -= millisecondsPassed;
         }

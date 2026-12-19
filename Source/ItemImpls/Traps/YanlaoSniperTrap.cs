@@ -16,11 +16,13 @@ internal class YanlaoSniperTrap {
                 var oldRemaining = millisecondsRemaining;
                 millisecondsRemaining += newMilliseconds;
                 Log.Info($"yanlao sniper trap effect already active; extending effect time from {oldRemaining}ms to {millisecondsRemaining}ms");
+                InGameConsole.Add($"Received {newTrapItems} more Yanlao Sniper Trap(s). Extending duration of the effect.");
             } else {
                 YanlaoSniper.SetYanlaoSniperActive(true);
                 trapEffectActive = true;
                 millisecondsRemaining = newMilliseconds;
                 Log.Info($"yanlao sniper trap effect activated for {millisecondsRemaining}ms");
+                InGameConsole.Add($"Received {newTrapItems} Yanlao Sniper Trap(s). You'll have to avoid his shots for the next {millisecondsRemaining / 1000} seconds.");
             }
         }
     }
@@ -35,6 +37,7 @@ internal class YanlaoSniperTrap {
             trapEffectActive = false;
             millisecondsRemaining = 0;
             Log.Info($"yanlao sniper trap effect expired");
+            InGameConsole.Add($"Yanlao Sniper Trap(s) expired.");
         } else {
             millisecondsRemaining -= millisecondsPassed;
         }
