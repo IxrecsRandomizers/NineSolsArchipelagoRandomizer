@@ -4,7 +4,7 @@ game: Nine Sols
 requires:
   version: 0.6.7 # Version of Archipelago required for this yaml to work as expected.
   game:
-    Nine Sols: 0.7.0 # Version of the world required for this yaml to work as expected.
+    Nine Sols: 1.0.0 # Version of the world required for this yaml to work as expected.
 
 Nine Sols:
   # Generic Archipelago options. These are documented at
@@ -448,11 +448,47 @@ Nine Sols:
     'false': 0
     'true': 50
 
+  ##############
+  # Trap Items #
+  ##############
+  trap_rate:
+    # The percentage of filler items that will be replaced with trap items.
+    # 
+    # Database entries will be replaced before other kinds of filler.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 100
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-100: 0 # random value between 0 and 100
+
+  trap_type_weights:
+    # When a filler item is replaced with a trap, these weights determine the
+    # odds for each trap type to be selected.
+    # If you don't want a specific trap type, omit it or set its weight to 0.
+    # Setting all weights to 0 is the same as setting trap_rate to 0.
+    # 
+    # Yanlao Sniper Trap brings back the sniper that Yanlao uses against you
+    # in the Boundless Repository gauntlet.
+    # 
+    # Prison State Trap puts Yi in the weakened state from the Prison capture
+    # sequence, where he walks slowly, cannot dash and cannot use talismans.
+    # 
+    # Perfect Parries Trap requires you to do all parries perfectly by making
+    # imperfect parries no longer protect you from direct damage.
+    Perfect Parries Trap: 1
+    Prison State Trap: 1
+    Yanlao Sniper Trap: 1
+
   # Item Name Groups provided by Nine Sols
 
   # "progression"
   # "useful"
   # "filler"
+  # "trap"
   # "Sol Seals"
   # "Jades"
   # "Map Chips"
