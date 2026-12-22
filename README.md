@@ -2,15 +2,17 @@
 
 A Nine Sols mod for [the Archipelago multi-game randomizer system](https://archipelago.gg/).
 
-## Status (as of October 2026)
+## Status
 
-Playable, stable, and regularly played.
+Stable and feature complete / maintenance mode (since December 2026).
 
-Feature Completeness: Mostly done. The only huge feature I definitely still want to implement is entrance randomization.
+All features I wanted to implement have been shipped, including shuffling wall climb + grapple + ledge grab, trap items, alternate spawns, trick/glitch logic, shop rando, skill rando, and entrance rando. It's been extensively playtested, and all known fixable bugs with the randomizer itself have been fixed.
+
+I will now be moving on to other projects as my primary focus, but I still intend to be responsive to any bug reports, PRs opened here, or inquiries about contributing to this randomizer.
 
 ## Contact
 
-For questions, feedback, or discussion related to the randomizer, please visit the "Nine Sols" thread in [the Archipelago Discord server](https://discord.gg/8Z65BR2), or the "Archipelago Randomizer" thread in [the Nine Sols Modding Discord server](https://discord.gg/sjA27B4e), or message me (`ixrec`) directly on Discord.
+For questions, feedback, or discussion related to the randomizer, please visit the "Nine Sols" channel in [the Archipelago Discord server](https://discord.gg/8Z65BR2), or the "Archipelago Randomizer" thread in [the Nine Sols Modding Discord server](https://discord.gg/sjA27B4e), or message me (`ixrec`) directly on Discord.
 
 ## What is an "Archipelago Randomizer", and why would I want one?
 
@@ -42,6 +44,8 @@ Many more details can be found in the .yaml options file and the randomizer's lo
 "The Peach Blossom Village rescue can be done as soon as you find the Abandoned Mines Access Token. It's no longer tied to escaping Prison and being rescued by Chiyou."
 
 "Since talking to Ji at Daybreak Tower is a location, in this randomizer Ji becomes one of the few NPCs who can talk to you after his own death. I consider this a feature."
+
+"Fighting Jiequan for real at the top of the Factory Zone can be done either before or after the Prison sequence. This makes Jiequan the only NPC who can kill you after he dies.",
 
 "All \"Limitless Realm\" segments are disabled and skipped in this randomizer."
 
@@ -105,12 +109,21 @@ Once you have the `.zip` you want:
 
 The client-side settings currently in the randomizer mod are:
 
-- Boss Scaling
 - Force True Eigong
+- Randomize Robe Color
+- Boss Scaling
+	- Boss Scaling
+	- Scale Down Early Bosses
+	- Scale Up Late Bosses
 - Death Link
-- Flowerless Death Link
-- Show AP Messages
-- Filter By Player
+	- Death Link
+	- Flowerless Death Link
+- Message Display
+	- Show AP Messages
+	- Filter By Player
+	- Batch Simultaneous Messages
+- Skill Tree Randomization
+	- Experience Multiplier
 
 More details can be found in the settings menu tooltips. Press F1 in-game to bring up the settings menu for all of your Nine Sols mods, including the randomizer. This F1 menu comes from the [BepinExConfigurationManager](https://thunderstore.io/c/nine-sols/p/ninesolsmodding/BepinExConfigurationManager/) mod.
 
